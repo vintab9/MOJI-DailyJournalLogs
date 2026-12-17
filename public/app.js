@@ -96,7 +96,6 @@ async function request(path, options = {}) {
 
 function showJournal(username) {
   clearJournalState();
-  document.body.classList.remove('login-screen');
   authView.hidden = true;
   journalView.hidden = false;
   document.querySelector('#signed-in-user').textContent = username;
@@ -105,7 +104,6 @@ function showJournal(username) {
 
 function showAuth() {
   clearJournalState();
-  document.body.classList.add('login-screen');
   journalView.hidden = true;
   authView.hidden = false;
   authForm.reset();

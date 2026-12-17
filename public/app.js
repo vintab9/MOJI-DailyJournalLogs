@@ -8,27 +8,80 @@ const entryList = document.querySelector('#entry-list');
 const entryMessage = document.querySelector('#entry-message');
 const archiveMessage = document.querySelector('#archive-message');
 const emptyState = document.querySelector('#empty-state');
-const entryCount = document.querySelector('#entry-count');
 const saveButton = document.querySelector('#save-button');
-const cancelEditButton = document.querySelector('#cancel-edit');
-const moodDisplay = {
-  happy: '😊',
-  calm: '😌',
-  okay: '🙂',
-  sad: '😔',
-  tired: '😴',
+const clearButton = document.querySelector('#clear-entry');
+const entryModal = document.querySelector('#entry-modal');
+const colorImages = {
+  red: 'red',
+  orange: 'orange',
+  yellow: 'yellow',
+  green: 'green',
+  blue: 'blue',
+  purple: 'purple',
+  white: 'white',
+  mint: 'green',
+  peach: 'orange',
+  lavender: 'purple',
+  sky: 'blue',
+};
+const moodImages = {
+  crying: 1,
+  sad: 2,
+  neutral: 3,
+  smile: 4,
+  happy: 5,
+  laugh: 6,
+  love: 7,
+  angry: 8,
+  sleepy: 9,
+  bored: 10,
+  calm: 4,
+  okay: 3,
+  tired: 9,
 };
 let entries = [];
 let editingId = null;
+let modalEntryId = null;
+
+function localDateParts() {
+  const now = new Date();
+  return {
+    day: now.getDate(),
+    month: now.getMonth() + 1,
+    year: now.getFullYear(),
+  };
+}
+
+function setDateFields(date) {
+  const [year, month, day] = date.split('-');
+  entryForm.elements.day.value = Number(day);
+  entryForm.elements.month.value = Number(month);
+  entryForm.elements.year.value = Number(year);
+}
+
+function dateFromFields() {
+  const day = Number(entryForm.elements.day.value);
+  const month = Number(entryForm.elements.month.value);
+  const year = Number(entryForm.elements.year.value);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${year.toString().padStart(4, '0')}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+}
 
 function clearJournalState() {
   entries = [];
   entryList.replaceChildren();
-  entryCount.textContent = '0 pages';
   emptyState.hidden = false;
   archiveMessage.textContent = '';
   archiveMessage.classList.remove('error-message');
   resetEntryForm();
+  entryModal.close();
 }
 
 async function request(path, options = {}) {
@@ -46,7 +99,6 @@ function showJournal(username) {
   authView.hidden = true;
   journalView.hidden = false;
   document.querySelector('#signed-in-user').textContent = username;
-  document.querySelector('#entry-date').value = new Date().toLocaleDateString('en-CA');
   loadEntries();
 }
 
@@ -72,76 +124,94 @@ async function loadEntries() {
   }
 }
 
+function formatEntryDate(date) {
+  const [year, month, day] = date.split('-');
+  return `${day}-${month}-${year}`;
+}
+
+function imageForMood(mood) {
+  return `/images/emoji${moodImages[mood] || 3}.png`;
+}
+
 function renderEntries() {
   entryList.replaceChildren();
-  entryCount.textContent = `${entries.length} ${entries.length === 1 ? 'page' : 'pages'}`;
   emptyState.hidden = entries.length > 0;
 
   for (const entry of entries) {
-    const id = entry._id;
-    const tile = document.createElement('article');
+    const tile = document.createElement('button');
+    tile.type = 'button';
     tile.className = 'entry-tile';
-    tile.dataset.color = entry.background;
+    tile.setAttribute('aria-label', `Open journal page for ${formatEntryDate(entry.date)}`);
 
-    const topLine = document.createElement('div');
-    topLine.className = 'tile-topline';
-    const date = document.createElement('p');
-    date.className = 'tile-date';
-    date.textContent = new Date(`${entry.date}T12:00:00`).toLocaleDateString(undefined, {
-      weekday: 'short', month: 'long', day: 'numeric', year: 'numeric',
-    });
-    const mood = document.createElement('p');
+    const page = document.createElement('img');
+    page.className = 'tile-page';
+    page.src = `/images/${colorImages[entry.background] || 'white'}.png`;
+    page.alt = '';
+
+    const mood = document.createElement('img');
     mood.className = 'tile-mood';
-    mood.textContent = moodDisplay[entry.mood] || '';
-    topLine.append(date, mood);
+    mood.src = imageForMood(entry.mood);
+    mood.alt = '';
 
-    const note = document.createElement('p');
-    note.className = 'tile-note';
-    note.textContent = entry.text;
+    const date = document.createElement('span');
+    date.className = 'tile-date';
+    date.textContent = formatEntryDate(entry.date);
 
-    const meta = document.createElement('p');
-    meta.className = 'tile-meta';
-    meta.textContent = `Slept ${entry.sleep_hours}h ${entry.sleep_minutes}m`;
-
-    const actions = document.createElement('div');
-    actions.className = 'tile-actions';
-    const edit = document.createElement('button');
-    edit.type = 'button';
-    edit.textContent = 'Edit';
-    edit.addEventListener('click', () => editEntry(id));
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = 'Delete';
-    remove.addEventListener('click', () => deleteEntry(id));
-    actions.append(edit, remove);
-    tile.append(topLine, note, meta, actions);
+    const art = document.createElement('span');
+    art.className = 'tile-art';
+    art.append(page, mood);
+    tile.append(art, date);
+    tile.addEventListener('click', () => openEntry(entry._id));
     entryList.append(tile);
   }
+}
+
+function openEntry(id) {
+  const entry = entries.find((item) => item._id === id);
+  if (!entry) return;
+  modalEntryId = id;
+  document.querySelector('#modal-card').dataset.color = colorImages[entry.background] || 'white';
+  document.querySelector('#modal-mood').src = imageForMood(entry.mood);
+  document.querySelector('#modal-date').textContent = formatEntryDate(entry.date);
+  document.querySelector('#modal-sleep').textContent = `${entry.sleep_hours} hours ${entry.sleep_minutes} minutes`;
+  document.querySelector('#modal-text').textContent = entry.text;
+  entryModal.showModal();
 }
 
 function editEntry(id) {
   const entry = entries.find((item) => item._id === id);
   if (!entry) return;
   editingId = id;
-  for (const [field, value] of Object.entries(entry)) {
-    const input = entryForm.elements.namedItem(field);
-    if (input) input.value = value;
+  setDateFields(entry.date);
+  entryForm.elements.sleep_hours.value = entry.sleep_hours;
+  entryForm.elements.sleep_minutes.value = entry.sleep_minutes;
+  entryForm.elements.text.value = entry.text;
+  const mood = entryForm.querySelector(`input[name="mood"][value="${entry.mood}"]`);
+  if (mood) mood.checked = true;
+  else {
+    const fallbackMood = { calm: 'smile', okay: 'neutral', tired: 'sleepy' }[entry.mood];
+    const fallback = entryForm.querySelector(`input[name="mood"][value="${fallbackMood}"]`);
+    if (fallback) fallback.checked = true;
   }
-  saveButton.textContent = 'Save changes';
-  cancelEditButton.hidden = false;
-  entryMessage.textContent = 'Editing this page.';
+  const background = { mint: 'green', peach: 'orange', lavender: 'purple', sky: 'blue' }[entry.background] || entry.background;
+  const color = entryForm.querySelector(`input[name="background"][value="${background}"]`);
+  if (color) color.checked = true;
+  saveButton.textContent = 'save changes';
+  entryMessage.textContent = 'editing this log.';
+  entryModal.close();
   entryForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function resetEntryForm() {
   editingId = null;
   entryForm.reset();
-  document.querySelector('#entry-date').value = new Date().toLocaleDateString('en-CA');
-  document.querySelector('#sleep-hours').value = 8;
-  document.querySelector('#sleep-minutes').value = 0;
-  saveButton.textContent = 'Save today’s page';
-  cancelEditButton.hidden = true;
+  const today = localDateParts();
+  entryForm.elements.day.value = today.day;
+  entryForm.elements.month.value = today.month;
+  entryForm.elements.year.value = today.year;
+  saveButton.textContent = 'save';
   entryMessage.textContent = '';
+  entryMessage.classList.remove('error-message');
 }
 
 async function deleteEntry(id) {
@@ -151,6 +221,7 @@ async function deleteEntry(id) {
   try {
     await request(`/api/journal-entry?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
     if (editingId === id) resetEntryForm();
+    entryModal.close();
     await loadEntries();
   } catch (error) {
     archiveMessage.textContent = error.message;
@@ -187,17 +258,28 @@ entryForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   entryMessage.textContent = '';
   entryMessage.classList.remove('error-message');
+  const date = dateFromFields();
+  if (!date) {
+    entryMessage.textContent = 'Please enter a valid date.';
+    entryMessage.classList.add('error-message');
+    return;
+  }
   saveButton.disabled = true;
-  const data = Object.fromEntries(new FormData(entryForm));
-  data.sleep_hours = Number(data.sleep_hours);
-  data.sleep_minutes = Number(data.sleep_minutes);
+  const data = {
+    date,
+    sleep_hours: Number(entryForm.elements.sleep_hours.value),
+    sleep_minutes: Number(entryForm.elements.sleep_minutes.value),
+    mood: entryForm.querySelector('input[name="mood"]:checked')?.value,
+    text: entryForm.elements.text.value,
+    background: entryForm.querySelector('input[name="background"]:checked')?.value,
+  };
   try {
     await request(editingId ? `/api/journal-entry?id=${encodeURIComponent(editingId)}` : '/api/journal-entry', {
       method: editingId ? 'PUT' : 'POST',
       body: JSON.stringify(data),
     });
     resetEntryForm();
-    entryMessage.textContent = 'Your page is saved.';
+    entryMessage.textContent = 'your log is saved.';
     await loadEntries();
   } catch (error) {
     entryMessage.textContent = error.message;
@@ -207,7 +289,14 @@ entryForm.addEventListener('submit', async (event) => {
   }
 });
 
-cancelEditButton.addEventListener('click', resetEntryForm);
+clearButton.addEventListener('click', resetEntryForm);
+
+document.querySelector('#modal-close').addEventListener('click', () => entryModal.close());
+document.querySelector('#modal-edit').addEventListener('click', () => editEntry(modalEntryId));
+document.querySelector('#modal-delete').addEventListener('click', () => deleteEntry(modalEntryId));
+entryModal.addEventListener('click', (event) => {
+  if (event.target === entryModal) entryModal.close();
+});
 
 document.querySelector('#logout-button').addEventListener('click', async () => {
   try {

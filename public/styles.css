@@ -48,6 +48,7 @@ button { cursor: pointer; }
 .auth-card .brand-header p { font-size: clamp(.9rem, 1.1vw, 1.1rem); }
 .auth-content { padding: 40px clamp(28px, 10%, 100px) 55px; }
 .auth-intro { margin: 0 0 26px; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+.account-note { margin: -14px 0 24px; color: #4d5c56; font-size: .84rem; line-height: 1.45; }
 #auth-form { display: grid; }
 #auth-form > label:not(.show-password) { margin: 0 0 10px 20px; font-size: .9rem; font-weight: 700; }
 #auth-form > input {
@@ -295,6 +296,7 @@ button { cursor: pointer; }
   .auth-card .brand-header { min-height: 0; padding: 30px 18px 24px; }
   .auth-content { padding: 28px 20px 38px; }
   .auth-intro { margin-bottom: 22px; font-size: 1rem; }
+  .account-note { margin-top: -10px; margin-bottom: 20px; }
   #auth-form > label:not(.show-password) { margin-left: 8px; }
   #auth-form > input { margin-bottom: 24px; }
   .show-password { margin: -17px 0 12px 8px; }

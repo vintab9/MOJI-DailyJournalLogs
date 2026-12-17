@@ -37,28 +37,29 @@ button { cursor: pointer; }
 .brand-header p { margin: 0; font-size: clamp(.95rem, 1.15vw, 1.15rem); font-weight: 700; }
 
 .auth-card {
-  width: min(1100px, calc(100% - 32px));
-  margin: clamp(28px, 17vh, 210px) auto;
+  width: min(920px, calc(100% - 32px));
+  margin: clamp(24px, 15vh, 175px) auto;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: 24px;
   background: var(--paper);
 }
-.auth-card .brand-header { min-height: 185px; padding: 50px 48px 34px; text-align: center; }
-.auth-card .brand-header h1 { font-size: clamp(1.8rem, 2.3vw, 2.65rem); }
-.auth-card .brand-header p { font-size: clamp(.95rem, 1.25vw, 1.3rem); }
-.auth-content { padding: 52px clamp(32px, 11%, 125px) 70px; }
-.auth-intro { margin: 0 0 34px; font-size: 1.3rem; font-weight: 700; line-height: 1.4; }
+.auth-card .brand-header { min-height: 155px; padding: 40px 38px 28px; text-align: center; }
+.auth-card .brand-header h1 { font-size: clamp(1.65rem, 2vw, 2.25rem); }
+.auth-card .brand-header p { font-size: clamp(.9rem, 1.1vw, 1.1rem); }
+.auth-content { padding: 40px clamp(28px, 10%, 100px) 55px; }
+.auth-intro { margin: 0 0 26px; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
 #auth-form { display: grid; }
-#auth-form > label:not(.show-password) { margin: 0 0 14px 26px; font-size: 1rem; font-weight: 700; }
+#auth-form > label:not(.show-password) { margin: 0 0 10px 20px; font-size: .9rem; font-weight: 700; }
 #auth-form > input {
   width: 100%;
-  min-height: 42px;
-  margin: 0 0 36px;
-  padding: 8px 18px;
+  min-height: 38px;
+  margin: 0 0 28px;
+  padding: 7px 14px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: #e7e7e7;
   color: #111;
+  font-size: .82rem;
   font-weight: 700;
 }
 #auth-form > input::placeholder { color: #8c8c8c; opacity: 1; }
@@ -69,13 +70,13 @@ button { cursor: pointer; }
 .show-password {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: fit-content;
-  margin: -26px 0 16px 26px;
-  font-size: .9rem;
+  margin: -20px 0 14px 20px;
+  font-size: .82rem;
   cursor: pointer;
 }
-.show-password input { width: 17px; height: 17px; accent-color: #527d72; }
+.show-password input { width: 15px; height: 15px; accent-color: #527d72; }
 .primary-button, .secondary-button, .delete-button, .quiet-button {
   min-width: 120px;
   min-height: 44px;
@@ -92,7 +93,15 @@ button { cursor: pointer; }
 .secondary-button:hover { background: #c2ded8; }
 .delete-button { background: #fb777b; }
 .delete-button:hover { background: #f45e64; }
-#auth-form .primary-button { justify-self: center; margin-top: 30px; text-transform: lowercase; }
+#auth-form .primary-button {
+  justify-self: center;
+  min-width: 104px;
+  min-height: 36px;
+  margin-top: 22px;
+  padding: 6px 12px;
+  font-size: .82rem;
+  text-transform: lowercase;
+}
 .primary-button:disabled { cursor: wait; opacity: .7; }
 .message { min-height: 1.2em; margin: 12px 0 0; font-size: .9rem; }
 .error-message { color: #a6222a; }
@@ -282,14 +291,14 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 700px) {
-  .auth-card { margin: 7vh auto; border-radius: 22px; }
-  .auth-card .brand-header { min-height: 0; padding: 37px 20px 32px; }
-  .auth-content { padding: 36px 25px 48px; }
-  .auth-intro { margin-bottom: 30px; font-size: 1.15rem; }
-  #auth-form > label:not(.show-password) { margin-left: 10px; }
-  #auth-form > input { margin-bottom: 30px; }
-  .show-password { margin: -20px 0 16px 10px; }
-  #auth-form .primary-button { margin-top: 24px; }
+  .auth-card { margin: 6vh auto; border-radius: 20px; }
+  .auth-card .brand-header { min-height: 0; padding: 30px 18px 24px; }
+  .auth-content { padding: 28px 20px 38px; }
+  .auth-intro { margin-bottom: 22px; font-size: 1rem; }
+  #auth-form > label:not(.show-password) { margin-left: 8px; }
+  #auth-form > input { margin-bottom: 24px; }
+  .show-password { margin: -17px 0 12px 8px; }
+  #auth-form .primary-button { margin-top: 18px; }
   .journal-header { min-height: 0; align-items: flex-start; padding: 30px 22px; }
   .journal-header p { max-width: 530px; line-height: 1.4; }
   .account-tools { flex-direction: column; align-items: flex-end; gap: 7px; }

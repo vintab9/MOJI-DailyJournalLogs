@@ -1,6 +1,6 @@
 # mōji daily journal
 
-A daily journal with a compact entry form, an illustrated page archive, and a large color-matched entry preview. Record the date, sleep duration in hours and minutes, a mood, a note about the day, and a page color. Open a saved page to preview, edit, or delete it.
+A daily journal with a custom mood picker, illustrated color-page archive, and a large entry preview. Record the date, sleep duration in hours and minutes, a mood, a note about the day, and a page color. Open a saved page to preview, edit, or delete it. The original illustrations are stored in `public/images`.
 
 ## Accounts and privacy
 
@@ -19,7 +19,7 @@ Set `MONGODB_URI` in a local `.env` file, then run `npm install` and `npm run de
 
 ## Data and API
 
-Accounts, sessions, and entries are stored in the MongoDB collections `users`, `authsessions`, and `journal_entries`. Each entry contains an ISO date (`YYYY-MM-DD`), sleep hours (0–24) and minutes (0–59; minutes must be zero at 24 hours), one of the available moods, journal text (up to 5,000 characters), and one of the available page colors.
+Accounts, sessions, and entries are stored in the MongoDB collections `users`, `authsessions`, and `journal_entries`. Each entry contains an ISO date (`YYYY-MM-DD`), sleep hours (0–24) and minutes (0–59; minutes must be zero at 24 hours), one of ten illustrated moods, journal text (up to 5,000 characters), and a page color (red, orange, yellow, green, blue, purple, or white). Earlier mood and color values remain accepted for existing entries.
 
 - `POST /api/auth/session` creates an account if the username is new, or signs in an existing account.
 - `GET /api/auth/session` returns the signed-in user; `DELETE /api/auth/session` signs out.

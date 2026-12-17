@@ -3,123 +3,201 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e7f4ed">
-    <title>mōji — daily journal</title>
+    <meta name="theme-color" content="#d7ebe7">
+    <title>MOJI: daily journal log</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <main class="page-shell">
       <section id="auth-view" class="auth-card" aria-labelledby="brand-title">
-        <p class="eyebrow">a little space for you</p>
-        <h1 id="brand-title">mōji<span class="brand-dot">.</span></h1>
-        <p class="intro">Your days, gathered in one private place.</p>
-        <form id="auth-form">
-          <label for="username">Username</label>
-          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
-          <label class="show-password" for="show-password">
-            <input id="show-password" type="checkbox">
-            <span>Show password</span>
-          </label>
-          <p class="field-hint">New here? Your account is created the first time you sign in.</p>
-          <button class="primary-button full-width" type="submit">Login/create account</button>
-          <p id="auth-error" class="message error-message" role="alert"></p>
-        </form>
-        <p class="privacy-note"><span aria-hidden="true">✦</span> Only you can see your journal pages.</p>
+        <header class="brand-header">
+          <h1 id="brand-title">MOJI: daily journal log</h1>
+          <p>keep track of your daily mood swings and reflect on your day.</p>
+        </header>
+        <div class="auth-content">
+          <p class="auth-intro">Welcome! Please log in to your journal or create a new account to get started.</p>
+          <form id="auth-form">
+            <label for="username">Username:</label>
+            <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" placeholder="username123!" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="*******" required>
+            <label class="show-password" for="show-password">
+              <input id="show-password" type="checkbox">
+              <span>Show password</span>
+            </label>
+            <button class="primary-button" type="submit">login / create account</button>
+            <p id="auth-error" class="message error-message" role="alert"></p>
+          </form>
+        </div>
       </section>
 
       <section id="journal-view" class="journal-view" hidden>
-        <header class="topbar">
-          <a class="wordmark" href="/" aria-label="mōji home">mōji<span class="brand-dot">.</span></a>
+        <header class="brand-header journal-header">
+          <div>
+            <h1>MOJI: daily journal log</h1>
+            <p>keep track of your daily mood swings and reflect on your day.</p>
+          </div>
           <div class="account-tools">
             <span id="signed-in-user" class="signed-in-user"></span>
-            <button id="logout-button" class="quiet-button" type="button">Log out</button>
+            <button id="logout-button" class="quiet-button" type="button">log out</button>
           </div>
         </header>
 
-        <div class="welcome">
-          <div>
-            <p class="eyebrow">your private journal</p>
-            <h1>Make a little room<br>for today.</h1>
-          </div>
-          <span class="welcome-flower" aria-hidden="true">✿</span>
-        </div>
-
-        <div class="journal-grid">
-          <section class="entry-card" aria-labelledby="entry-heading">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">a page for the day</p>
-                <h2 id="entry-heading">How are you feeling?</h2>
-              </div>
-            </div>
+        <div class="journal-layout">
+          <section class="entry-form-panel" aria-labelledby="entry-heading">
+            <h2 id="entry-heading">new log</h2>
             <form id="entry-form">
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="entry-date">Date</label>
-                  <input id="entry-date" name="date" type="date" required>
+              <fieldset class="date-field">
+                <legend>today’s date:</legend>
+                <div class="date-inputs">
+                  <label class="visually-hidden" for="entry-day">Day</label>
+                  <input id="entry-day" name="day" type="number" min="1" max="31" placeholder="dd" required>
+                  <span aria-hidden="true">—</span>
+                  <label class="visually-hidden" for="entry-month">Month</label>
+                  <input id="entry-month" name="month" type="number" min="1" max="12" placeholder="mm" required>
+                  <span aria-hidden="true">—</span>
+                  <label class="visually-hidden" for="entry-year">Year</label>
+                  <input id="entry-year" name="year" type="number" min="1900" max="9999" placeholder="yyyy" required>
                 </div>
-                <fieldset class="form-field sleep-field">
-                  <legend>Sleep</legend>
-                  <div class="sleep-inputs">
-                    <label class="visually-hidden" for="sleep-hours">Hours</label>
-                    <input id="sleep-hours" name="sleep_hours" type="number" min="0" max="24" value="8" required>
-                    <span>hr</span>
-                    <label class="visually-hidden" for="sleep-minutes">Minutes</label>
-                    <input id="sleep-minutes" name="sleep_minutes" type="number" min="0" max="59" value="0" required>
-                    <span>min</span>
-                  </div>
-                </fieldset>
+              </fieldset>
+
+              <fieldset class="mood-field">
+                <legend>what’s your mood today?</legend>
+                <div class="mood-options">
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="crying" required>
+                    <img src="/images/emoji1.png" alt="Crying">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="sad">
+                    <img src="/images/emoji2.png" alt="Sad">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="neutral">
+                    <img src="/images/emoji3.png" alt="Neutral">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="smile">
+                    <img src="/images/emoji4.png" alt="Smiling">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="happy">
+                    <img src="/images/emoji5.png" alt="Happy">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="laugh">
+                    <img src="/images/emoji6.png" alt="Laughing">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="love">
+                    <img src="/images/emoji7.png" alt="Heart eyes">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="angry">
+                    <img src="/images/emoji8.png" alt="Angry">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="sleepy">
+                    <img src="/images/emoji9.png" alt="Sleepy">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="bored">
+                    <img src="/images/emoji10.png" alt="Unimpressed">
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="sleep-field">
+                <legend>how long did you sleep for?</legend>
+                <div class="sleep-inputs">
+                  <label class="visually-hidden" for="sleep-hours">Hours</label>
+                  <input id="sleep-hours" name="sleep_hours" type="number" min="0" max="24" placeholder=" " required>
+                  <span>hrs</span>
+                  <label class="visually-hidden" for="sleep-minutes">Minutes</label>
+                  <input id="sleep-minutes" name="sleep_minutes" type="number" min="0" max="59" placeholder=" " required>
+                  <span>mins</span>
+                </div>
+              </fieldset>
+
+              <div class="text-field">
+                <label for="entry-text">tell me about something that happened today:</label>
+                <textarea id="entry-text" name="text" rows="6" maxlength="5000" required></textarea>
               </div>
-              <div class="form-field">
-                <label for="entry-mood">Today felt</label>
-                <select id="entry-mood" name="mood" required>
-                  <option value="happy">😊 Happy</option>
-                  <option value="calm">😌 Calm</option>
-                  <option value="okay">🙂 Okay</option>
-                  <option value="sad">😔 Sad</option>
-                  <option value="tired">😴 Tired</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="entry-text">A note about today</label>
-                <textarea id="entry-text" name="text" rows="6" maxlength="5000" placeholder="The little things, the big things, or anything in between…" required></textarea>
-              </div>
-              <div class="form-field">
-                <label for="entry-background">Page color</label>
-                <select id="entry-background" name="background" required>
-                  <option value="mint">Mint</option>
-                  <option value="peach">Peach</option>
-                  <option value="lavender">Lavender</option>
-                  <option value="sky">Sky</option>
-                  <option value="yellow">Butter</option>
-                </select>
-              </div>
+
+              <fieldset class="color-field">
+                <legend>page colour:</legend>
+                <div class="color-options">
+                  <label class="color-option" aria-label="Red page">
+                    <input type="radio" name="background" value="red" required>
+                    <span data-color="red"></span>
+                  </label>
+                  <label class="color-option" aria-label="Orange page">
+                    <input type="radio" name="background" value="orange">
+                    <span data-color="orange"></span>
+                  </label>
+                  <label class="color-option" aria-label="Yellow page">
+                    <input type="radio" name="background" value="yellow" checked>
+                    <span data-color="yellow"></span>
+                  </label>
+                  <label class="color-option" aria-label="Green page">
+                    <input type="radio" name="background" value="green">
+                    <span data-color="green"></span>
+                  </label>
+                  <label class="color-option" aria-label="Blue page">
+                    <input type="radio" name="background" value="blue">
+                    <span data-color="blue"></span>
+                  </label>
+                  <label class="color-option" aria-label="Purple page">
+                    <input type="radio" name="background" value="purple">
+                    <span data-color="purple"></span>
+                  </label>
+                  <label class="color-option" aria-label="White page">
+                    <input type="radio" name="background" value="white">
+                    <span data-color="white"></span>
+                  </label>
+                </div>
+              </fieldset>
+
               <div class="form-actions">
-                <button id="save-button" class="primary-button" type="submit">Save today’s page</button>
-                <button id="cancel-edit" class="quiet-button" type="button" hidden>Cancel edit</button>
+                <button id="clear-entry" class="secondary-button" type="button">clear</button>
+                <button id="save-button" class="primary-button" type="submit">save</button>
               </div>
               <p id="entry-message" class="message" role="status"></p>
             </form>
           </section>
 
-          <section class="archive-section" aria-labelledby="archive-heading">
-            <div class="section-heading archive-heading">
-              <div>
-                <p class="eyebrow">your saved pages</p>
-                <h2 id="archive-heading">Little moments</h2>
-              </div>
-              <span id="entry-count" class="entry-count">0 pages</span>
-            </div>
+          <section class="archive-panel" aria-label="Saved journal logs">
             <p id="archive-message" class="message" role="status"></p>
             <div id="entry-list" class="entry-list"></div>
-            <p id="empty-state" class="empty-state">Your pages will find a home here.<br>Save your first one whenever you’re ready.</p>
+            <p id="empty-state" class="empty-state">Your saved journal pages will appear here.</p>
           </section>
         </div>
-        <footer class="footer-note">Made for your own little corner of the world.</footer>
       </section>
+
+      <dialog id="entry-modal" class="entry-modal">
+        <article id="modal-card" class="modal-card">
+          <header class="modal-heading">
+            <img id="modal-mood" src="/images/emoji1.png" alt="">
+            <h2 id="modal-date"></h2>
+          </header>
+          <section class="modal-detail">
+            <h3>How long did you sleep for?</h3>
+            <p id="modal-sleep"></p>
+          </section>
+          <section class="modal-detail">
+            <h3>Tell me about something that happened today:</h3>
+            <p id="modal-text"></p>
+          </section>
+          <footer class="modal-actions">
+            <button id="modal-delete" class="delete-button" type="button">delete</button>
+            <div>
+              <button id="modal-close" class="secondary-button" type="button">close</button>
+              <button id="modal-edit" class="primary-button" type="button">edit</button>
+            </div>
+          </footer>
+        </article>
+      </dialog>
     </main>
   </body>
 </html>

@@ -23,9 +23,17 @@ const journalEntrySchema = new mongoose.Schema({
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
   sleep_hours: { type: Number, required: true, min: 0, max: 24, validate: Number.isInteger },
   sleep_minutes: { type: Number, required: true, min: 0, max: 59, validate: Number.isInteger },
-  mood: { type: String, required: true, enum: ['happy', 'calm', 'okay', 'sad', 'tired'] },
+  mood: {
+    type: String,
+    required: true,
+    enum: ['happy', 'calm', 'okay', 'sad', 'tired', 'crying', 'neutral', 'smile', 'laugh', 'love', 'angry', 'sleepy', 'bored'],
+  },
   text: { type: String, required: true, maxlength: 5000 },
-  background: { type: String, required: true, enum: ['mint', 'peach', 'lavender', 'sky', 'yellow'] },
+  background: {
+    type: String,
+    required: true,
+    enum: ['mint', 'peach', 'lavender', 'sky', 'yellow', 'red', 'orange', 'green', 'blue', 'purple', 'white'],
+  },
 }, { timestamps: true });
 
 journalEntrySchema.index({ owner: 1, date: -1 });

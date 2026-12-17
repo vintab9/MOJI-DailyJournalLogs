@@ -19,6 +19,11 @@ body {
   margin: 0;
   background: var(--mint);
 }
+body.login-screen {
+  background-image: url("/images/login-pattern.svg");
+  background-position: center top;
+  background-repeat: repeat;
+}
 
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }

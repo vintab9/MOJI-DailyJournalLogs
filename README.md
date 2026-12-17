@@ -1,6 +1,6 @@
 # mōji daily journal
 
-A daily journal with a custom mood picker, illustrated color-page archive, and a large entry preview. Record the date, sleep duration in hours and minutes, a mood, a note about the day, and a page color. Open a saved page to preview, edit, or delete it. The original illustrations are stored in `public/images`.
+A daily journal with a custom mood picker, illustrated color-page archive, and a large entry preview. Record the date, sleep duration in hours and minutes, a mood, a note about the day, and a page color. Open a saved page to preview, edit, or delete it. The original illustrations and login background pattern are stored in `public/images`.
 
 ## Accounts and privacy
 

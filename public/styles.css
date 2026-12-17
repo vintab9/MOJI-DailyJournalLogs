@@ -21,8 +21,10 @@ body {
 }
 body.login-screen {
   background-image: url("/images/login-pattern.svg");
+  background-attachment: fixed;
   background-position: center top;
   background-repeat: repeat;
+  display: flow-root;
 }
 
 button, input, textarea { font: inherit; }

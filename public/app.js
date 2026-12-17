@@ -150,6 +150,7 @@ function renderEntries() {
 
     const mood = document.createElement('img');
     mood.className = 'tile-mood';
+    mood.dataset.art = moodImages[entry.mood] || 3;
     mood.src = imageForMood(entry.mood);
     mood.alt = '';
 
@@ -159,7 +160,10 @@ function renderEntries() {
 
     const art = document.createElement('span');
     art.className = 'tile-art';
-    art.append(page, mood);
+    const moodFrame = document.createElement('span');
+    moodFrame.className = 'tile-mood-frame';
+    moodFrame.append(mood);
+    art.append(page, moodFrame);
     tile.append(art, date);
     tile.addEventListener('click', () => openEntry(entry._id));
     entryList.append(tile);
@@ -171,7 +175,9 @@ function openEntry(id) {
   if (!entry) return;
   modalEntryId = id;
   document.querySelector('#modal-card').dataset.color = colorImages[entry.background] || 'white';
-  document.querySelector('#modal-mood').src = imageForMood(entry.mood);
+  const modalMood = document.querySelector('#modal-mood');
+  modalMood.src = imageForMood(entry.mood);
+  modalMood.dataset.art = moodImages[entry.mood] || 3;
   document.querySelector('#modal-date').textContent = formatEntryDate(entry.date);
   document.querySelector('#modal-sleep').textContent = `${entry.sleep_hours} hours ${entry.sleep_minutes} minutes`;
   document.querySelector('#modal-text').textContent = entry.text;

@@ -67,43 +67,43 @@
                 <div class="mood-options">
                   <label class="mood-option">
                     <input type="radio" name="mood" value="crying" required>
-                    <img src="/images/emoji1.png" alt="Crying">
+                    <img src="/images/emoji1.png" data-art="1" alt="Crying">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="sad">
-                    <img src="/images/emoji2.png" alt="Sad">
+                    <img src="/images/emoji2.png" data-art="2" alt="Sad">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="neutral">
-                    <img src="/images/emoji3.png" alt="Neutral">
+                    <img src="/images/emoji3.png" data-art="3" alt="Neutral">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="smile">
-                    <img src="/images/emoji4.png" alt="Smiling">
+                    <img src="/images/emoji4.png" data-art="4" alt="Smiling">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="happy">
-                    <img src="/images/emoji5.png" alt="Happy">
+                    <img src="/images/emoji5.png" data-art="5" alt="Happy">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="laugh">
-                    <img src="/images/emoji6.png" alt="Laughing">
+                    <img src="/images/emoji6.png" data-art="6" alt="Laughing">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="love">
-                    <img src="/images/emoji7.png" alt="Heart eyes">
+                    <img src="/images/emoji7.png" data-art="7" alt="Heart eyes">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="angry">
-                    <img src="/images/emoji8.png" alt="Angry">
+                    <img src="/images/emoji8.png" data-art="8" alt="Angry">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="sleepy">
-                    <img src="/images/emoji9.png" alt="Sleepy">
+                    <img src="/images/emoji9.png" data-art="9" alt="Sleepy">
                   </label>
                   <label class="mood-option">
                     <input type="radio" name="mood" value="bored">
-                    <img src="/images/emoji10.png" alt="Unimpressed">
+                    <img src="/images/emoji10.png" data-art="10" alt="Unimpressed">
                   </label>
                 </div>
               </fieldset>
@@ -178,7 +178,9 @@
       <dialog id="entry-modal" class="entry-modal">
         <article id="modal-card" class="modal-card">
           <header class="modal-heading">
-            <img id="modal-mood" src="/images/emoji1.png" alt="">
+            <span class="modal-mood-frame">
+              <img id="modal-mood" src="/images/emoji1.png" data-art="1" alt="">
+            </span>
             <h2 id="modal-date"></h2>
           </header>
           <section class="modal-detail">

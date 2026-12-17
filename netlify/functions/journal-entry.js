@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { connectDatabase } from '../../server/database.js';
 import { JournalEntry } from '../../server/models.js';
+import { authenticatedUser } from '../../server/auth.js';
 
 export default async (request) => {
   if (!['POST', 'PUT', 'DELETE'].includes(request.method)) {
@@ -12,10 +13,12 @@ export default async (request) => {
 
   try {
     await connectDatabase();
+    const user = await authenticatedUser(request);
+    if (!user) return Response.json({ error: 'Please log in to change journal pages.' }, { status: 401 });
 
     if (request.method === 'POST') {
       const body = await request.json();
-      const entry = new JournalEntry(body);
+      const entry = new JournalEntry({ ...journalFields(body), owner: user._id });
       await entry.save();
       return Response.json(entry, { status: 201 });
     }
@@ -25,16 +28,17 @@ export default async (request) => {
     if (!mongoose.isValidObjectId(id)) return Response.json({ error: 'Invalid journal page ID.' }, { status: 400 });
 
     if (request.method === 'DELETE') {
-      const entry = await JournalEntry.findByIdAndDelete(id);
+      const entry = await JournalEntry.findOneAndDelete({ _id: id, owner: user._id });
       if (!entry) return Response.json({ error: 'Journal page not found.' }, { status: 404 });
       return Response.json({ message: 'Journal page deleted.', id: entry._id });
     }
 
     const body = await request.json();
-    await new JournalEntry(body).validate();
+    const replacement = { ...journalFields(body), owner: user._id };
+    await new JournalEntry(replacement).validate();
     const entry = await JournalEntry.findOneAndReplace(
-      { _id: id },
-      body,
+      { _id: id, owner: user._id },
+      replacement,
       { returnDocument: 'after', runValidators: true },
     );
     if (!entry) return Response.json({ error: 'Journal page not found.' }, { status: 404 });
@@ -50,5 +54,16 @@ export default async (request) => {
     return Response.json({ error: 'Unable to process the request. Please try again later.' }, { status: 500 });
   }
 };
+
+function journalFields(body) {
+  return {
+    date: body?.date,
+    sleep_hours: body?.sleep_hours,
+    sleep_minutes: body?.sleep_minutes,
+    mood: body?.mood,
+    text: body?.text,
+    background: body?.background,
+  };
+}
 
 export const config = { path: '/api/journal-entry' };
